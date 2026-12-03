@@ -1,0 +1,23 @@
+name: 'Setup RunsOn CLI'
+description: 'Downloads and installs the RunsOn CLI (roc) on GitHub runners'
+author: 'RunsOn'
+
+inputs:
+  version:
+    description: 'Version of RunsOn CLI to install (e.g., v3.7.0). Defaults to latest.'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install RunsOn CLI
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        # Convert Windows paths to Unix-style for bash compatibility
+        ACTION_PATH="${ACTION_PATH//\\//}"
+        "${ACTION_PATH}/install.sh" "${INPUT_VERSION}"
