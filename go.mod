@@ -1,4 +1,4 @@
-module roc
+module github.com/step-security/runs-on-cli
 
 go 1.27.4
 

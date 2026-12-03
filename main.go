@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"roc/internal/cli"
+	"github.com/step-security/runs-on-cli/internal/cli"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/aws/retry"

@@ -9,7 +9,7 @@ import (
 	"io/fs"
 	"path/filepath"
 
-	"roc/internal/version"
+	"github.com/step-security/runs-on-cli/internal/version"
 
 	"github.com/runs-on/config/pkg/validate"
 	"github.com/spf13/cobra"

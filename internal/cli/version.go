@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"roc/internal/version"
+	"github.com/step-security/runs-on-cli/internal/version"
 
 	"github.com/spf13/cobra"
 )
