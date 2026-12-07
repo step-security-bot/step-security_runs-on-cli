@@ -74,7 +74,7 @@ if [ "$VERSION" = "latest" ]; then
 
   if ! RELEASE_RESPONSE=$(curl -sSL "${CURL_RETRY_ARGS[@]}" "${API_HEADERS[@]}" \
     -w $'\n%{http_code}' \
-    https://api.github.com/repos/step-security/runs-on-cli/releases/latest); then
+    https://api.github.com/repos/runs-on/cli/releases/latest); then
     echo "Error: Failed to fetch latest version metadata from GitHub"
     exit 1
   fi
@@ -120,7 +120,7 @@ else
 fi
 
 # Construct download URL
-DOWNLOAD_URL="https://github.com/step-security/runs-on-cli/releases/download/${VERSION}/${BINARY_NAME}"
+DOWNLOAD_URL="https://github.com/runs-on/cli/releases/download/${VERSION}/${BINARY_NAME}"
 
 echo "Downloading RunsOn CLI ${VERSION} for ${OS}/${ARCH}..."
 echo "URL: ${DOWNLOAD_URL}"
@@ -136,7 +136,7 @@ if ! curl -fsSL "${CURL_RETRY_ARGS[@]}" -o "${TEMP_DIR}/${INSTALL_NAME}" "${DOWN
 fi
 
 # Check the binary against the release's checksums.txt (published since v0.1.8)
-CHECKSUMS_URL="https://github.com/step-security/runs-on-cli/releases/download/${VERSION}/checksums.txt"
+CHECKSUMS_URL="https://github.com/runs-on/cli/releases/download/${VERSION}/checksums.txt"
 if ! curl -fsSL "${CURL_RETRY_ARGS[@]}" -o "${TEMP_DIR}/checksums.txt" "${CHECKSUMS_URL}"; then
   echo "Error: Failed to download checksums from ${CHECKSUMS_URL}"
   exit 1

@@ -56,8 +56,6 @@ runs:
         fi
       shell: bash
     - name: Install RunsOn CLI
-      id: install
-      continue-on-error: true
       shell: bash
       env:
         GITHUB_TOKEN: ${{ github.token }}
@@ -67,25 +65,3 @@ runs:
         # Convert Windows paths to Unix-style for bash compatibility
         ACTION_PATH="${ACTION_PATH//\\//}"
         "${ACTION_PATH}/install.sh" "${INPUT_VERSION}"
-
-    - name: Setup Go (build from source fallback)
-      if: steps.install.outcome == 'failure'
-      uses: actions/setup-go@v7
-      with:
-        go-version-file: ${{ github.action_path }}/go.mod
-        cache: false
-
-    - name: Build RunsOn CLI from source (fallback)
-      if: steps.install.outcome == 'failure'
-      shell: bash
-      env:
-        INPUT_VERSION: ${{ inputs.version }}
-        ACTION_PATH: ${{ github.action_path }}
-      run: |
-        ACTION_PATH="${ACTION_PATH//\\//}"
-        INSTALL_DIR="$HOME/.local/bin"
-        mkdir -p "$INSTALL_DIR"
-        cd "$ACTION_PATH"
-        go build -ldflags="-s -w -X github.com/step-security/runs-on-cli/internal/version.Version=${INPUT_VERSION}" -o "$INSTALL_DIR/roc" .
-        echo "$INSTALL_DIR" >> "$GITHUB_PATH"
-        "$INSTALL_DIR/roc" version
